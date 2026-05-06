@@ -69,8 +69,16 @@ export function Footer() {
           <p className="text-xs text-cream-300/60">
             © {new Date().getFullYear()} {school.full}. Todos los derechos reservados.
           </p>
-          <p className="text-xs text-cream-300/60">
-            Diseñado con cuidado en Valencia
+          <p className="text-xs text-cream-300/70">
+            Diseñada y donada por{" "}
+            <a
+              href="https://aliastudio.cc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-display italic text-cream-100 underline-offset-4 hover:underline hover:text-cream-50 transition-colors"
+            >
+              Alia Studio
+            </a>
           </p>
         </div>
       </div>

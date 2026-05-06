@@ -19,8 +19,8 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-cream-50/85 backdrop-blur-md border-b border-ink/5"
-          : "bg-transparent"
+          ? "bg-cream-50/92 backdrop-blur-md border-b border-ink/8 shadow-soft"
+          : "bg-cream-50/55 backdrop-blur-sm"
       }`}
     >
       <div className="container-page flex items-center justify-between h-16 md:h-20">
@@ -30,7 +30,7 @@ export function Nav() {
           aria-label={school.name}
         >
           <Logo className="h-7 w-7 md:h-8 md:w-8" />
-          <span className="font-display text-base md:text-lg tracking-tight">
+          <span className="font-display text-base md:text-lg tracking-tight font-medium">
             {school.name}
           </span>
         </a>
@@ -40,7 +40,7 @@ export function Nav() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-ink-soft hover:text-ink transition-colors relative group"
+              className="text-sm font-medium text-ink hover:text-walnut transition-colors relative group"
             >
               {item.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-walnut transition-all duration-300 group-hover:w-full" />
@@ -56,7 +56,7 @@ export function Nav() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="lg:hidden p-2 -mr-2 text-ink"
+          className="lg:hidden p-2 -mr-2 text-ink rounded-full hover:bg-ink/5 transition-colors"
           aria-label="Menú"
           aria-expanded={open}
         >

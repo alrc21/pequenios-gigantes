@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen md:h-screen w-full overflow-hidden bg-cream-100"
+      className="relative min-h-[100svh] md:h-[100svh] w-full overflow-hidden bg-cream-100"
     >
       {/* Hero image full-bleed */}
       <Picture
@@ -20,23 +20,27 @@ export default function Hero() {
         imgClassName="h-full w-full object-cover"
       />
 
-      {/* Warm gradient overlay — bottom heavy, photo dominates above */}
+      {/* Warm overlay stack — strong vignette so cream text reads on cream walls */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/10"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-cream-50/30 to-transparent mix-blend-soft-light"
+        className="absolute inset-0 bg-gradient-to-r from-ink/40 via-transparent to-transparent md:from-ink/55"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/35 to-transparent"
       />
 
-      {/* Top-right tag */}
-      <div className="absolute top-24 right-6 md:right-12 z-20">
+      {/* Top-right tag — clear of hamburger on mobile, anchored further down */}
+      <div className="absolute top-20 md:top-24 right-4 md:right-12 z-20 hidden sm:block">
         <motion.div
           initial={{ opacity: 0, y: -8, rotate: 0 }}
           animate={{ opacity: 1, y: 0, rotate: 4 }}
           transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center gap-2 rounded-full bg-cream-50 px-4 py-1.5 text-xs text-ink shadow-sm ring-1 ring-cream-200/60"
+          className="inline-flex items-center gap-2 rounded-full bg-cream-50/95 backdrop-blur-sm px-4 py-1.5 text-xs text-ink shadow-card ring-1 ring-cream-200/60"
         >
           <span
             aria-hidden="true"
@@ -47,16 +51,16 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container-page relative z-10 flex h-full min-h-screen md:min-h-0 md:h-screen flex-col justify-end pt-32 md:pt-0 pb-24 md:pb-28">
-        <div className="max-w-4xl text-center md:text-left mx-auto md:mx-0">
-          <Reveal as="p" delay={0} y={16} className="eyebrow text-cream-50/90">
+      <div className="container-page relative z-10 flex h-full min-h-[100svh] md:min-h-0 md:h-[100svh] flex-col justify-end pt-32 md:pt-0 pb-20 md:pb-28">
+        <div className="max-w-4xl text-center md:text-left mx-auto md:mx-0 [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
+          <Reveal as="p" delay={0} y={16} className="!text-cream-50 text-[11px] md:text-xs tracking-[0.22em] uppercase font-medium">
             Escuela Infantil · Valencia · Bilingüe
           </Reveal>
 
-          <Reveal delay={0.15} y={28} className="mt-6 md:mt-8">
+          <Reveal delay={0.15} y={28} className="mt-5 md:mt-8">
             <h1
-              className="font-display font-light tracking-[-0.02em] leading-[0.95] text-cream-50"
-              style={{ fontSize: "clamp(3rem, 8vw, 7rem)" }}
+              className="font-display font-light tracking-[-0.025em] leading-[0.95] text-cream-50"
+              style={{ fontSize: "clamp(2.75rem, 8vw, 7rem)" }}
             >
               We play, we{" "}
               <span className="italic font-normal text-cream-50">learn</span>,
@@ -64,8 +68,8 @@ export default function Hero() {
             </h1>
           </Reveal>
 
-          <Reveal as="p" delay={0.3} y={20} className="mt-6 md:mt-8">
-            <span className="block max-w-xl mx-auto md:mx-0 text-base md:text-lg text-cream-100/85 leading-relaxed">
+          <Reveal as="p" delay={0.3} y={20} className="mt-5 md:mt-8">
+            <span className="block max-w-xl mx-auto md:mx-0 text-base md:text-lg text-cream-50 leading-relaxed">
               Acompañamos los primeros pasos de niños y niñas de 0 a 6 años
               desde el respeto, la curiosidad y la diversidad.
             </span>
