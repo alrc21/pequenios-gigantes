@@ -208,30 +208,8 @@ const aulaColors = [
   "bg-lavender",
 ];
 
-// Asymmetric editorial layout for the 8 valores.
-// Indices 0 and 4 are "feature" valores (philosophical anchors): larger
-// type, no pastel circle, hand-drawn underline. The remaining six keep
-// the smaller pastel-circle treatment. Mobile collapses to single column.
-type ValorLayout = {
-  variant: "feature" | "small";
-  // grid column span at md+ (12-col grid)
-  colSpan: string;
-};
-
-const valorLayout: ValorLayout[] = [
-  { variant: "feature", colSpan: "md:col-span-7" }, // 0 — Amor por el aprendizaje
-  { variant: "small", colSpan: "md:col-span-5" }, // 1 — Juego como lenguaje
-  { variant: "small", colSpan: "md:col-span-4" }, // 2 — Respeto a la individualidad
-  { variant: "small", colSpan: "md:col-span-4" }, // 3 — Conexión con la naturaleza
-  { variant: "feature", colSpan: "md:col-span-4" }, // 4 placeholder — replaced below
-  { variant: "small", colSpan: "md:col-span-5" }, // 5 — Afecto y vínculo seguro
-  { variant: "small", colSpan: "md:col-span-6" }, // 6 — Exploración activa
-  { variant: "small", colSpan: "md:col-span-6" }, // 7 — Comunidad y cooperación
-];
-// Index 4 (Creatividad) is the second feature, placed on its own row.
-valorLayout[4] = { variant: "feature", colSpan: "md:col-span-7 md:col-start-1" };
-// Adjust 5 (Afecto) to sit beside feature 4.
-valorLayout[5] = { variant: "small", colSpan: "md:col-span-5" };
+// Clean editorial grid for the 8 valores.
+// 1 col mobile · 2 col tablet · 4 col desktop. Order is the sense.
 
 export default function QuienesSomos() {
   const { mision, vision, valores, tipoCentro } = content;
@@ -331,47 +309,24 @@ export default function QuienesSomos() {
             </Reveal>
           </div>
 
-          <ul className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:gap-y-16">
+          <ul className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
             {valores.map((v, idx) => {
               const Icon = icons[idx % icons.length];
-              const layout = valorLayout[idx];
-              const isFeature = layout.variant === "feature";
-
               return (
-                <Reveal
-                  as="li"
-                  key={v.title}
-                  delay={idx * 0.04}
-                  className={layout.colSpan}
-                >
-                  {isFeature ? (
-                    <article className="group transition-all duration-300 ease-out hover:-translate-y-0.5">
-                      <div className="flex items-center gap-4 text-walnut">
-                        <Icon className="h-8 w-8 shrink-0" />
-                        <h4 className="font-display font-light text-2xl md:text-[1.75rem] text-ink tracking-[-0.01em] leading-tight">
-                          {v.title}
-                        </h4>
-                      </div>
-                      <UnderlineMark className="mt-2 h-2 w-32 text-sage-300 transition-colors duration-300 group-hover:text-sage-400" />
-                      <p className="mt-4 text-[15px] md:text-base text-ink-soft leading-relaxed max-w-[42ch]">
-                        {v.body}
-                      </p>
-                    </article>
-                  ) : (
-                    <article className="group transition-all duration-300 ease-out hover:-translate-y-0.5">
-                      <div
-                        className={`h-12 w-12 rounded-full text-walnut ${valoreColors[idx % valoreColors.length]} flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105`}
-                      >
-                        <Icon className="h-[22px] w-[22px]" />
-                      </div>
-                      <h4 className="mt-5 font-display font-normal text-base md:text-lg text-ink tracking-[-0.005em] leading-snug">
-                        {v.title}
-                      </h4>
-                      <p className="mt-2 text-sm text-ink-mute leading-relaxed max-w-[28ch]">
-                        {v.body}
-                      </p>
-                    </article>
-                  )}
+                <Reveal as="li" key={v.title} delay={(idx % 4) * 0.05}>
+                  <article className="group transition-all duration-300 ease-out hover:-translate-y-0.5">
+                    <div
+                      className={`h-12 w-12 rounded-full text-walnut ${valoreColors[idx % valoreColors.length]} flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105`}
+                    >
+                      <Icon className="h-[22px] w-[22px]" />
+                    </div>
+                    <h4 className="mt-5 font-display font-normal text-base md:text-lg text-ink tracking-[-0.005em] leading-snug">
+                      {v.title}
+                    </h4>
+                    <p className="mt-2 text-sm text-ink-mute leading-relaxed max-w-[28ch]">
+                      {v.body}
+                    </p>
+                  </article>
                 </Reveal>
               );
             })}

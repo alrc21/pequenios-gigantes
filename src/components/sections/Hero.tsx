@@ -10,15 +10,18 @@ export default function Hero() {
       id="top"
       className="relative min-h-[100svh] md:h-[100svh] w-full overflow-hidden bg-cream-100"
     >
-      {/* Hero image full-bleed */}
-      <Picture
-        name="hero"
-        alt="Recibidor de la escuela infantil Pequeños Gigantes con olivo y vigas verde salvia"
-        priority
-        sizes="100vw"
-        className="absolute inset-0 h-full w-full"
-        imgClassName="h-full w-full object-cover"
-      />
+      {/* Hero image full-bleed — wrapped in absolute div so Picture's
+          internal `relative` doesn't fight with the absolute positioning */}
+      <div className="absolute inset-0">
+        <Picture
+          name="hero"
+          alt="Recibidor de la escuela infantil Pequeños Gigantes con olivo y vigas verde salvia"
+          priority
+          sizes="100vw"
+          className="h-full w-full"
+          imgClassName="h-full w-full object-cover object-center"
+        />
+      </div>
 
       {/* Warm overlay stack — strong vignette so cream text reads on cream walls */}
       <div
