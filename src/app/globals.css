@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Paleta extraída del hero (cremas + sage + pasteles) ───────────── */
+  --color-cream: #f4ece0;
+  --color-cream-50: #faf5ec;
+  --color-cream-100: #f4ece0;
+  --color-cream-200: #ebe0d0;
+  --color-cream-300: #ddd0bb;
+
+  --color-sage: #a8b89a;
+  --color-sage-50: #eef1ea;
+  --color-sage-100: #dde3d4;
+  --color-sage-200: #c4cfb8;
+  --color-sage-300: #a8b89a;
+  --color-sage-400: #8a9c7c;
+  --color-sage-500: #6f815f;
+
+  --color-peach: #f4c9b0;
+  --color-butter: #f0dda8;
+  --color-mint: #c8ddd0;
+  --color-blush: #e8c5c5;
+  --color-sky: #bcd0da;
+  --color-lavender: #d8cce0;
+
+  --color-clay: #b88d6a;
+  --color-walnut: #8b6f4e;
+  --color-ink: #3d342a;
+  --color-ink-soft: #5a4d3f;
+  --color-ink-mute: #7d6f5f;
+
+  /* ── Tipografía ───────────────────────────────────────────────────── */
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter Tight", system-ui, sans-serif;
+
+  /* ── Radios + sombras suaves ─────────────────────────────────────── */
+  --radius-soft: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 1px 2px rgba(61, 52, 42, 0.04),
+    0 8px 24px -8px rgba(61, 52, 42, 0.08);
+  --shadow-card: 0 1px 3px rgba(61, 52, 42, 0.06),
+    0 20px 40px -16px rgba(61, 52, 42, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-cream-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-sage-200);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  h1 { font-optical-sizing: auto; font-variation-settings: "SOFT" 60, "WONK" 0; }
+  em, .italic { font-style: italic; font-variation-settings: "SOFT" 100; }
+}
+
+@layer utilities {
+  .container-page {
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-page { padding-inline: 2.5rem; }
+  }
+  @media (min-width: 1280px) {
+    .container-page { padding-inline: 4rem; }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-walnut);
+    font-weight: 500;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.20 0 0 0 0 0.16 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .divider-soft {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(125, 111, 95, 0.2),
+      transparent
+    );
+  }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
