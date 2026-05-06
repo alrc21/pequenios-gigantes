@@ -16,7 +16,9 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pequeniosgigantes.es"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://pequenios-gigantes.vercel.app"
+  ),
   title: {
     default: "Pequeños Gigantes · Escuela Infantil Bilingüe en Valencia",
     template: "%s · Pequeños Gigantes",
@@ -48,7 +50,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={`${fraunces.variable} ${interTight.variable}`}>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <a
+          href="#top"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-ink focus:text-cream-50 focus:px-4 focus:py-2 focus:rounded-full focus:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-walnut/50 focus-visible:ring-offset-2"
+        >
+          Saltar al contenido
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

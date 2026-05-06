@@ -60,7 +60,10 @@ export default function Hero() {
           <Reveal delay={0.15} y={28} className="mt-5 md:mt-8">
             <h1
               className="font-display font-light tracking-[-0.025em] leading-[0.95] text-cream-50"
-              style={{ fontSize: "clamp(2.75rem, 8vw, 7rem)" }}
+              style={{
+                fontSize: "clamp(2.75rem, 8vw, 7rem)",
+                textShadow: "0 2px 24px rgba(0,0,0,0.35)",
+              }}
             >
               We play, we{" "}
               <span className="italic font-normal text-cream-50">learn</span>,

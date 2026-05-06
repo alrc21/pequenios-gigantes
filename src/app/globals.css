@@ -71,6 +71,13 @@
   }
   h1 { font-optical-sizing: auto; font-variation-settings: "SOFT" 60, "WONK" 0; }
   em, .italic { font-style: italic; font-variation-settings: "SOFT" 100; }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  @media (min-width: 768px) {
+    section[id] { scroll-margin-top: 6rem; }
+  }
 }
 
 @layer utilities {
@@ -89,7 +96,7 @@
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-walnut);
     font-weight: 500;

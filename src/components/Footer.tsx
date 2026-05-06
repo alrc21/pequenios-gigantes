@@ -30,7 +30,7 @@ export function Footer() {
 
           {/* Nav */}
           <div className="md:col-span-3">
-            <p className="eyebrow !text-cream-300/60 mb-5">Explora</p>
+            <p className="eyebrow !text-cream-200/70 mb-5">Explora</p>
             <ul className="space-y-3">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -47,15 +47,17 @@ export function Footer() {
 
           {/* Contact */}
           <div className="md:col-span-4">
-            <p className="eyebrow !text-cream-300/60 mb-5">Visítanos</p>
+            <p className="eyebrow !text-cream-200/70 mb-5">Visítanos</p>
             <address className="not-italic space-y-3 text-sm text-cream-200">
               <p>{school.address}</p>
               <p>{school.zone}</p>
-              <p>
-                <a href={`tel:${school.phone.replace(/\s/g, "")}`} className="hover:text-cream-50 transition-colors">
-                  {school.phone}
-                </a>
-              </p>
+              {school.phone && (
+                <p>
+                  <a href={`tel:${school.phone.replace(/\s/g, "")}`} className="hover:text-cream-50 transition-colors">
+                    {school.phone}
+                  </a>
+                </p>
+              )}
               <p>
                 <a href={`mailto:${school.email}`} className="hover:text-cream-50 transition-colors">
                   {school.email}
@@ -66,16 +68,16 @@ export function Footer() {
         </div>
 
         <div className="mt-20 pt-8 border-t border-cream-300/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <p className="text-xs text-cream-300/60">
+          <p className="text-xs text-cream-200/80">
             © {new Date().getFullYear()} {school.full}. Todos los derechos reservados.
           </p>
-          <p className="text-xs text-cream-300/70">
+          <p className="text-xs text-cream-200/85">
             Diseñada y donada por{" "}
             <a
               href="https://aliastudio.cc"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-display italic text-cream-100 underline-offset-4 hover:underline hover:text-cream-50 transition-colors"
+              className="font-display italic text-cream-50 underline-offset-4 hover:underline hover:text-cream-200 transition-colors"
             >
               Alia Studio
             </a>

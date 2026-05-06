@@ -79,31 +79,31 @@ export function QueOfrecemos() {
       eyebrow: "Arte · cultura · vida",
       title: "Actividades complementarias",
       items: actividades.complementarias,
-      bg: "rgb(244 201 176 / 0.35)",
+      bgClass: "bg-peach/35",
     },
     {
       icon: <MusicNoteIcon />,
       eyebrow: "Movimiento · expresión",
       title: "Talleres extraescolares",
       items: actividades.extraescolares,
-      bg: "rgb(240 221 168 / 0.4)",
+      bgClass: "bg-butter/40",
     },
     {
       icon: <PlateIcon />,
       eyebrow: "Cuidado · día a día",
       title: "Servicios incluidos",
       items: actividades.servicios,
-      bg: "rgb(200 221 208 / 0.55)",
+      bgClass: "bg-mint/55",
     },
   ];
 
   return (
-    <section id="vida" className="bg-cream-50 py-32 md:py-40">
+    <section id="vida" className="bg-cream-50 py-40 md:py-56">
       <div className="container-page">
         {/* ── Header ───────────────────────────────────────────────── */}
         <div className="max-w-3xl">
           <Reveal>
-            <p className="eyebrow">Qué ofrecemos · 04</p>
+            <p className="eyebrow">Qué ofrecemos</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ink mt-6 leading-[1.05] tracking-[-0.02em]">
@@ -176,17 +176,14 @@ export function QueOfrecemos() {
               </span>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="eyebrow mt-5">Bilingüismo natural</p>
-            </Reveal>
-            <Reveal delay={0.15}>
               <h3 className="font-display text-3xl md:text-4xl lg:text-5xl text-ink mt-6 leading-[1.08] tracking-[-0.02em]">
-                Bilingüismo, no{" "}
-                <span className="italic">asignatura</span>.
+                Un idioma que se{" "}
+                <span className="italic">vive</span>, no se estudia.
               </h3>
             </Reveal>
             <div className="mt-8 space-y-5 max-w-prose">
               {bilinguismo.body.map((paragraph, idx) => (
-                <Reveal key={idx} delay={0.2 + idx * 0.05}>
+                <Reveal key={idx} delay={0.15 + idx * 0.05}>
                   <p className="text-ink-soft text-base md:text-lg leading-relaxed">
                     {paragraph}
                   </p>
@@ -202,8 +199,7 @@ export function QueOfrecemos() {
             {cards.map((card, idx) => (
               <Reveal key={card.title} delay={idx * 0.08}>
                 <article
-                  className="rounded-soft p-8 md:p-10 h-full transition-transform duration-300 hover:-translate-y-0.5"
-                  style={{ background: card.bg }}
+                  className={`rounded-soft p-8 md:p-10 h-full transition-transform duration-300 hover:-translate-y-0.5 ${card.bgClass}`}
                 >
                   <div className="mb-6">{card.icon}</div>
                   <p className="eyebrow">{card.eyebrow}</p>
@@ -250,10 +246,11 @@ export function QueOfrecemos() {
 
                 <div>
                   <p className="eyebrow text-walnut">
-                    Family Workshops · Acompañamiento a familias
+                    Family Workshops · Acompañamiento
                   </p>
                   <h3 className="font-display text-3xl md:text-4xl lg:text-5xl text-ink mt-6 leading-[1.08] tracking-[-0.02em]">
-                    <span className="italic">Family</span> Workshops
+                    La crianza, una conversación{" "}
+                    <span className="italic">compartida</span>.
                   </h3>
                   <div className="mt-8 space-y-5 max-w-prose">
                     {familyWorkshops.body.map((paragraph, idx) => (

@@ -7,7 +7,7 @@ export const school = {
   full: "Escuela Infantil Pequeños Gigantes",
   tagline: "We play, we learn, we grow.",
   city: "Valencia · Comunidad Valenciana",
-  phone: "96 000 00 00",
+  phone: null as string | null, // pendiente de confirmar — ocultar UI mientras sea null
   email: "info@pequeniosgigantes.es",
   address: "Avenida de Francia, 46 · 46023 Valencia",
   zone: "Quatre Carreres · cerca de la Ciudad de las Artes y las Ciencias",

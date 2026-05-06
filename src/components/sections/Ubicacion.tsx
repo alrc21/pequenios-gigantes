@@ -309,12 +309,12 @@ function NeighborhoodSketch() {
         {/* "Ciutat de les Arts" tiny annotation */}
         <text
           x="320"
-          y="370"
+          y="380"
           fontFamily="var(--font-display)"
           fontStyle="italic"
           fontSize="10"
           fill="var(--color-walnut)"
-          opacity="0.6"
+          opacity="0.5"
           textAnchor="middle"
         >
           Ciutat de les Arts
@@ -327,17 +327,19 @@ function NeighborhoodSketch() {
 export function Ubicacion() {
   const { ubicacion, cierre, school } = content;
 
-  // Strip spaces from phone for tel: href
-  const phoneHref = `tel:+34${school.phone.replace(/\s+/g, "")}`;
+  // Strip spaces from phone for tel: href — only when phone exists
+  const phoneHref = school.phone
+    ? `tel:+34${school.phone.replace(/\s+/g, "")}`
+    : null;
   const emailHref = `mailto:${school.email}`;
 
   return (
-    <section id="contacto" className="bg-sage-100 py-32 md:py-40">
+    <section id="contacto" className="bg-sage-100 py-32 md:py-44">
       <div className="container-page">
         {/* ── Header ───────────────────────────────────────────────── */}
         <div className="max-w-3xl">
           <Reveal>
-            <p className="eyebrow">Dónde estamos · 06</p>
+            <p className="eyebrow">Dónde estamos</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ink mt-6 leading-[1.05] tracking-[-0.02em]">
@@ -391,15 +393,17 @@ export function Ubicacion() {
                   <p className="eyebrow">Dirección</p>
                   <p className="text-base text-ink mt-2">{school.address}</p>
                 </div>
-                <div>
-                  <p className="eyebrow">Teléfono</p>
-                  <a
-                    href={phoneHref}
-                    className="text-base text-ink mt-2 inline-block hover:text-walnut transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-walnut/40 focus-visible:ring-offset-2 rounded-sm"
-                  >
-                    {school.phone}
-                  </a>
-                </div>
+                {school.phone && phoneHref && (
+                  <div>
+                    <p className="eyebrow">Teléfono</p>
+                    <a
+                      href={phoneHref}
+                      className="text-base text-ink mt-2 inline-block hover:text-walnut transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-walnut/40 focus-visible:ring-offset-2 rounded-sm"
+                    >
+                      {school.phone}
+                    </a>
+                  </div>
+                )}
                 <div>
                   <p className="eyebrow">Correo</p>
                   <a
@@ -421,12 +425,9 @@ export function Ubicacion() {
                 >
                   Reserva una visita
                 </a>
-                <a
-                  href="#"
-                  className="text-ink underline underline-offset-4 hover:no-underline ml-6 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-walnut/40 focus-visible:ring-offset-2 rounded-sm"
-                >
-                  Descargar dossier
-                </a>
+                <span className="text-ink-mute italic ml-6 text-sm">
+                  Dossier disponible próximamente
+                </span>
               </div>
             </Reveal>
           </div>

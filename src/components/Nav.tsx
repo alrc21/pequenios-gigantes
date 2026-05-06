@@ -15,6 +15,24 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Escape key closes the drawer
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  // Body scroll lock while drawer is open
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -56,11 +74,11 @@ export function Nav() {
 
         <button
           onClick={() => setOpen(!open)}
-          className="lg:hidden p-2 -mr-2 text-ink rounded-full hover:bg-ink/5 transition-colors"
+          className="lg:hidden p-3 -mr-3 text-ink rounded-full hover:bg-ink/5 transition-colors"
           aria-label="Menú"
           aria-expanded={open}
         >
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <svg width="24" height="24" viewBox="0 0 22 22" fill="none">
             <path
               d={open ? "M4 4 L18 18 M18 4 L4 18" : "M3 7 H19 M3 15 H19"}
               stroke="currentColor"
@@ -71,9 +89,18 @@ export function Nav() {
         </button>
       </div>
 
+      {/* Backdrop — covers everything below the header bar */}
+      <div
+        aria-hidden
+        onClick={() => setOpen(false)}
+        className={`lg:hidden fixed top-16 md:top-20 inset-x-0 bottom-0 z-40 bg-ink/20 backdrop-blur-[2px] transition-opacity duration-300 ${
+          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
       {/* Mobile drawer */}
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-400 bg-cream-50 border-b border-ink/5 ${
+        className={`lg:hidden relative z-50 overflow-hidden transition-all duration-400 bg-cream-50 border-b border-ink/5 ${
           open ? "max-h-96" : "max-h-0"
         }`}
       >

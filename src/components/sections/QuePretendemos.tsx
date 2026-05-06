@@ -7,13 +7,13 @@ export function QuePretendemos() {
   return (
     <section
       id="pedagogia"
-      className="bg-[var(--color-sage-50,#eef1ea)] py-32 md:py-40"
+      className="bg-[var(--color-sage-50,#eef1ea)] py-32 md:py-44"
     >
       <div className="container-page">
         {/* Header */}
         <div className="max-w-3xl">
           <Reveal>
-            <p className="eyebrow">Qué pretendemos · 02</p>
+            <p className="eyebrow">Qué pretendemos</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ink mt-6 leading-[1.05] tracking-[-0.02em]">
@@ -58,16 +58,16 @@ export function QuePretendemos() {
 
         {/* Closing italic line */}
         <Reveal delay={0.2}>
-          <div className="mt-24 flex items-center justify-center gap-6 md:gap-8">
+          <div className="mt-24 flex items-center justify-center gap-8 md:gap-12">
             <span
-              className="divider-soft hidden sm:block max-w-xs flex-1"
+              className="divider-soft hidden sm:block max-w-[8rem] flex-1"
               aria-hidden
             />
             <p className="font-display italic text-walnut text-lg md:text-xl text-center leading-snug">
               Cada niño es único. Por eso, cada acompañamiento también lo es.
             </p>
             <span
-              className="divider-soft hidden sm:block max-w-xs flex-1"
+              className="divider-soft hidden sm:block max-w-[8rem] flex-1"
               aria-hidden
             />
           </div>

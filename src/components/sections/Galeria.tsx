@@ -15,7 +15,7 @@ const tiles: Tile[] = [
     name: "play-room",
     alt: "Aula de juego para niños de 0 a 3 años con materiales naturales",
     caption: "Aula de juego · 0-3",
-    span: "col-span-2 row-span-2",
+    span: "col-span-2 md:col-span-2 md:row-span-2 lg:col-span-2 lg:row-span-2",
     aspect: "aspect-square",
     sizes: "(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw",
   },
@@ -23,7 +23,7 @@ const tiles: Tile[] = [
     name: "garden",
     alt: "Jardín y huerto del centro abierto al exterior",
     caption: "Jardín y huerto",
-    span: "col-span-2",
+    span: "col-span-2 md:col-span-2 lg:col-span-2",
     aspect: "aspect-[16/9]",
     sizes: "(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw",
   },
@@ -31,7 +31,7 @@ const tiles: Tile[] = [
     name: "img-3",
     alt: "Rincón de lectura con cojines y biblioteca infantil",
     caption: "Rincón de lectura",
-    span: "",
+    span: "col-span-1",
     aspect: "aspect-[3/4]",
     sizes: "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw",
   },
@@ -39,7 +39,7 @@ const tiles: Tile[] = [
     name: "img-5",
     alt: "Aula de creatividad con materiales de arte y experimentación",
     caption: "Aula de creatividad",
-    span: "",
+    span: "col-span-1",
     aspect: "aspect-square",
     sizes: "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw",
   },
@@ -47,7 +47,7 @@ const tiles: Tile[] = [
     name: "img-6",
     alt: "Rincón de ciencias con materiales para experimentar y explorar",
     caption: "Rincón de ciencias",
-    span: "",
+    span: "col-span-1",
     aspect: "aspect-[4/5]",
     sizes: "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw",
   },
@@ -55,7 +55,7 @@ const tiles: Tile[] = [
     name: "img-7",
     alt: "Espacio de talleres con mesas amplias y luz natural",
     caption: "Talleres",
-    span: "col-span-2",
+    span: "col-span-2 md:col-span-2 lg:col-span-2",
     aspect: "aspect-[16/9]",
     sizes: "(min-width: 1024px) 50vw, (min-width: 768px) 66vw, 100vw",
   },
@@ -63,7 +63,7 @@ const tiles: Tile[] = [
     name: "img-9",
     alt: "Aula del segundo ciclo, niños de 3 a 4 años",
     caption: "Aula 3-4",
-    span: "",
+    span: "col-span-1",
     aspect: "aspect-[3/4]",
     sizes: "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw",
   },
@@ -71,12 +71,12 @@ const tiles: Tile[] = [
 
 export function Galeria() {
   return (
-    <section id="galeria" className="bg-cream-50 py-32 md:py-40">
+    <section id="galeria" className="bg-cream-50 pt-16 pb-32 md:pt-20 md:pb-44">
       <div className="container-page">
         {/* ── Header ───────────────────────────────────────────────── */}
         <div className="max-w-2xl">
           <Reveal>
-            <p className="eyebrow">Espacios · 05</p>
+            <p className="eyebrow">Espacios</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ink mt-6 leading-[1.05] tracking-[-0.02em]">
@@ -93,7 +93,7 @@ export function Galeria() {
         </div>
 
         {/* ── Editorial masonry ────────────────────────────────────── */}
-        <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 auto-rows-[minmax(0,auto)]">
+        <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5 auto-rows-[minmax(180px,auto)]">
           {tiles.map((tile, idx) => (
             <Reveal key={tile.name} delay={idx * 0.07} className={tile.span}>
               <figure className="group relative rounded-soft overflow-hidden h-full">

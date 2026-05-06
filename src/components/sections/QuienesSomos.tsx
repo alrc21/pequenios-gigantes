@@ -2,12 +2,11 @@ import { Reveal } from "@/components/Reveal";
 import * as content from "@/lib/content";
 
 // ─────────────────────────────────────────────────────────────────────
-// Hand-crafted editorial line-art icons (1.25 stroke, walnut)
+// Hand-crafted editorial line-art icons (1.25 stroke, currentColor)
 // ─────────────────────────────────────────────────────────────────────
 
 type IconProps = { className?: string };
 
-const stroke = "#8b6f4e"; // walnut
 const sw = 1.25;
 
 function IconHeart({ className }: IconProps) {
@@ -15,7 +14,7 @@ function IconHeart({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -32,7 +31,7 @@ function IconSparkle({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -50,7 +49,7 @@ function IconFingerprint({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -70,7 +69,7 @@ function IconLeaf({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -88,7 +87,7 @@ function IconPalette({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -96,9 +95,9 @@ function IconPalette({ className }: IconProps) {
       aria-hidden="true"
     >
       <path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.5 3H16a2 2 0 0 0-1.5 3.4c.4.5.6 1 .6 1.6 0 .6-.5 1-1.1 1Z" />
-      <circle cx="7.5" cy="11.5" r="0.9" fill={stroke} stroke="none" />
-      <circle cx="10.5" cy="7.5" r="0.9" fill={stroke} stroke="none" />
-      <circle cx="15" cy="8" r="0.9" fill={stroke} stroke="none" />
+      <circle cx="7.5" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="10.5" cy="7.5" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="8" r="0.9" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -108,7 +107,7 @@ function IconHands({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -127,7 +126,7 @@ function IconMagnifier({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -146,7 +145,7 @@ function IconPeople({ className }: IconProps) {
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke={stroke}
+      stroke="currentColor"
       strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -157,6 +156,23 @@ function IconPeople({ className }: IconProps) {
       <circle cx="16" cy="9" r="2.2" />
       <path d="M3 19c.8-2.5 2.7-4 5-4s4.2 1.5 5 4" />
       <path d="M11 19c.8-2.5 2.7-4 5-4s4.2 1.5 5 4" />
+    </svg>
+  );
+}
+
+// Hand-drawn underline mark for "feature" valores
+function UnderlineMark({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 120 10"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M2 6 C 22 2, 50 8, 78 4 S 110 7, 118 4" />
     </svg>
   );
 }
@@ -192,19 +208,44 @@ const aulaColors = [
   "bg-lavender",
 ];
 
+// Asymmetric editorial layout for the 8 valores.
+// Indices 0 and 4 are "feature" valores (philosophical anchors): larger
+// type, no pastel circle, hand-drawn underline. The remaining six keep
+// the smaller pastel-circle treatment. Mobile collapses to single column.
+type ValorLayout = {
+  variant: "feature" | "small";
+  // grid column span at md+ (12-col grid)
+  colSpan: string;
+};
+
+const valorLayout: ValorLayout[] = [
+  { variant: "feature", colSpan: "md:col-span-7" }, // 0 — Amor por el aprendizaje
+  { variant: "small", colSpan: "md:col-span-5" }, // 1 — Juego como lenguaje
+  { variant: "small", colSpan: "md:col-span-4" }, // 2 — Respeto a la individualidad
+  { variant: "small", colSpan: "md:col-span-4" }, // 3 — Conexión con la naturaleza
+  { variant: "feature", colSpan: "md:col-span-4" }, // 4 placeholder — replaced below
+  { variant: "small", colSpan: "md:col-span-5" }, // 5 — Afecto y vínculo seguro
+  { variant: "small", colSpan: "md:col-span-6" }, // 6 — Exploración activa
+  { variant: "small", colSpan: "md:col-span-6" }, // 7 — Comunidad y cooperación
+];
+// Index 4 (Creatividad) is the second feature, placed on its own row.
+valorLayout[4] = { variant: "feature", colSpan: "md:col-span-7 md:col-start-1" };
+// Adjust 5 (Afecto) to sit beside feature 4.
+valorLayout[5] = { variant: "small", colSpan: "md:col-span-5" };
+
 export default function QuienesSomos() {
   const { mision, vision, valores, tipoCentro } = content;
 
   return (
     <section
       id="quienes-somos"
-      className="bg-cream-50 py-32 md:py-40 relative"
+      className="bg-cream-50 py-24 md:py-32 relative"
     >
       <div className="container-page">
         {/* Section header */}
         <div className="max-w-3xl">
           <Reveal as="p" className="eyebrow text-ink-mute">
-            Quiénes somos · 01
+            Quiénes somos
           </Reveal>
           <Reveal delay={0.1}>
             <h2
@@ -217,12 +258,20 @@ export default function QuienesSomos() {
           </Reveal>
         </div>
 
-        {/* (A) MISIÓN + VISIÓN */}
-        <div className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-          <Reveal as="article" className="border-l-2 border-sage-300 pl-8">
-            <span className="inline-flex items-center rounded-full bg-sage-100 px-3 py-1 text-[11px] tracking-[0.18em] uppercase text-sage-500 font-medium">
-              {mision.title}
-            </span>
+        {/* (A) MISIÓN + VISIÓN — asymmetric editorial pairing */}
+        <div className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24">
+          <Reveal as="article">
+            <div className="flex items-baseline gap-3">
+              <span
+                aria-hidden="true"
+                className="font-display italic text-sage-400 text-3xl leading-none"
+              >
+                i.
+              </span>
+              <span className="inline-flex items-center rounded-full bg-sage-100 px-3 py-1 text-[11px] tracking-[0.18em] uppercase text-sage-500 font-medium">
+                {mision.title}
+              </span>
+            </div>
             <h3 className="mt-5 font-display font-light text-2xl md:text-3xl text-ink leading-[1.15] tracking-[-0.01em]">
               Acompañar los primeros aprendizajes desde el{" "}
               <span className="italic">respeto</span>.
@@ -239,14 +288,18 @@ export default function QuienesSomos() {
             </div>
           </Reveal>
 
-          <Reveal
-            delay={0.1}
-            as="article"
-            className="border-l-2 border-peach pl-8"
-          >
-            <span className="inline-flex items-center rounded-full bg-peach/40 px-3 py-1 text-[11px] tracking-[0.18em] uppercase text-walnut font-medium">
-              {vision.title}
-            </span>
+          <Reveal delay={0.1} as="article" className="md:mt-12">
+            <div className="flex items-baseline gap-3">
+              <span
+                aria-hidden="true"
+                className="font-display italic text-walnut/60 text-3xl leading-none"
+              >
+                ii.
+              </span>
+              <span className="inline-flex items-center rounded-full bg-peach/40 px-3 py-1 text-[11px] tracking-[0.18em] uppercase text-walnut font-medium">
+                {vision.title}
+              </span>
+            </div>
             <h3 className="mt-5 font-display font-light text-2xl md:text-3xl text-ink leading-[1.15] tracking-[-0.01em]">
               Un referente cercano de educación{" "}
               <span className="italic">consciente</span>.
@@ -264,7 +317,7 @@ export default function QuienesSomos() {
           </Reveal>
         </div>
 
-        {/* (B) VALORES */}
+        {/* (B) VALORES — asymmetric editorial grid */}
         <div className="mt-32">
           <div className="max-w-xl">
             <Reveal as="p" className="eyebrow text-ink-mute">
@@ -278,24 +331,47 @@ export default function QuienesSomos() {
             </Reveal>
           </div>
 
-          <ul className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          <ul className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 md:gap-y-16">
             {valores.map((v, idx) => {
               const Icon = icons[idx % icons.length];
+              const layout = valorLayout[idx];
+              const isFeature = layout.variant === "feature";
+
               return (
-                <Reveal as="li" key={v.title} delay={idx * 0.05}>
-                  <article className="group transition-all duration-300 ease-out hover:-translate-y-0.5">
-                    <div
-                      className={`h-12 w-12 rounded-full ${valoreColors[idx % valoreColors.length]} flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105`}
-                    >
-                      <Icon className="h-[22px] w-[22px]" />
-                    </div>
-                    <h4 className="mt-5 font-display font-normal text-base md:text-lg text-ink tracking-[-0.005em] leading-snug">
-                      {v.title}
-                    </h4>
-                    <p className="mt-2 text-sm text-ink-mute leading-relaxed max-w-[28ch]">
-                      {v.body}
-                    </p>
-                  </article>
+                <Reveal
+                  as="li"
+                  key={v.title}
+                  delay={idx * 0.04}
+                  className={layout.colSpan}
+                >
+                  {isFeature ? (
+                    <article className="group transition-all duration-300 ease-out hover:-translate-y-0.5">
+                      <div className="flex items-center gap-4 text-walnut">
+                        <Icon className="h-8 w-8 shrink-0" />
+                        <h4 className="font-display font-light text-2xl md:text-[1.75rem] text-ink tracking-[-0.01em] leading-tight">
+                          {v.title}
+                        </h4>
+                      </div>
+                      <UnderlineMark className="mt-2 h-2 w-32 text-sage-300 transition-colors duration-300 group-hover:text-sage-400" />
+                      <p className="mt-4 text-[15px] md:text-base text-ink-soft leading-relaxed max-w-[42ch]">
+                        {v.body}
+                      </p>
+                    </article>
+                  ) : (
+                    <article className="group transition-all duration-300 ease-out hover:-translate-y-0.5">
+                      <div
+                        className={`h-12 w-12 rounded-full text-walnut ${valoreColors[idx % valoreColors.length]} flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105`}
+                      >
+                        <Icon className="h-[22px] w-[22px]" />
+                      </div>
+                      <h4 className="mt-5 font-display font-normal text-base md:text-lg text-ink tracking-[-0.005em] leading-snug">
+                        {v.title}
+                      </h4>
+                      <p className="mt-2 text-sm text-ink-mute leading-relaxed max-w-[28ch]">
+                        {v.body}
+                      </p>
+                    </article>
+                  )}
                 </Reveal>
               );
             })}
@@ -323,10 +399,7 @@ export default function QuienesSomos() {
                 <ul className="grid grid-cols-2 grid-rows-3 gap-3 sm:gap-4">
                   {tipoCentro.aulas.map((aula, i) => (
                     <li key={aula}>
-                      <div
-                        className="group flex items-center gap-3 rounded-full bg-cream-50 border border-sage-200/40 px-5 py-3 font-display text-sm text-ink transition-all duration-300 ease-out hover:scale-[1.03] hover:border-sage-300"
-                        tabIndex={0}
-                      >
+                      <div className="group flex items-center gap-3 rounded-full bg-cream-50 border border-sage-200/40 px-5 py-3 font-display text-sm text-ink transition-all duration-300 ease-out hover:scale-[1.03] hover:border-sage-300">
                         <span
                           aria-hidden="true"
                           className={`inline-block h-2 w-2 rounded-full ${aulaColors[i % aulaColors.length]}`}

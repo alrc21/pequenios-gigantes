@@ -25,7 +25,7 @@ function NodeCard({
 }) {
   return (
     <Reveal delay={delay} y={16}>
-      <div className="bg-white rounded-2xl shadow-soft p-5 max-w-[220px] mx-auto">
+      <div className="bg-white rounded-2xl shadow-soft p-5 max-w-[220px]">
         <div
           className="h-1.5 rounded-full mb-3"
           style={{ backgroundColor: `var(--color-${node.color})` }}
@@ -54,24 +54,33 @@ export function Organizacion() {
   const apoyo = getNode(nodes, "apoyo");
   const servicios = getNode(nodes, "servicios");
 
-  // Mobile-ordered list (top to bottom hierarchy)
-  const mobileOrder: NodeData[] = [
-    direccion,
-    coordinacion,
-    familias,
-    ciclo1,
-    ciclo2,
-    apoyo,
-    servicios,
+  // Mobile-ordered list (top to bottom hierarchy) with tier for indentation.
+  // Tier 1 = top of hierarchy (Dirección).
+  // Tier 2 = peers under Dirección (Coordinación, Familias).
+  // Tier 3 = under Coordinación (ciclos, apoyo, servicios).
+  const mobileOrder: { node: NodeData; tier: 1 | 2 | 3 }[] = [
+    { node: direccion, tier: 1 },
+    { node: coordinacion, tier: 2 },
+    { node: familias, tier: 2 },
+    { node: ciclo1, tier: 3 },
+    { node: ciclo2, tier: 3 },
+    { node: apoyo, tier: 3 },
+    { node: servicios, tier: 3 },
   ];
 
+  const tierPadding: Record<1 | 2 | 3, string> = {
+    1: "pl-0",
+    2: "pl-4",
+    3: "pl-8",
+  };
+
   return (
-    <section id="organizacion" className="bg-cream-50 py-32 md:py-40">
+    <section id="organizacion" className="bg-cream-50 py-24 md:py-32">
       <div className="container-page">
         {/* Header */}
         <div className="max-w-3xl">
           <Reveal>
-            <p className="eyebrow">Cómo nos organizamos · 03</p>
+            <p className="eyebrow">Cómo nos organizamos</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-ink mt-6 leading-[1.05] tracking-[-0.02em]">
@@ -97,7 +106,7 @@ export function Organizacion() {
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none"
               viewBox="0 0 1000 640"
-              preserveAspectRatio="none"
+              preserveAspectRatio="xMidYMid meet"
               aria-hidden
             >
               {/* Tier 1 (Dirección, ~y=60) → Tier 2 left (Coordinación ~y=220) */}
@@ -200,8 +209,11 @@ export function Organizacion() {
             aria-hidden
           />
           <ul className="space-y-6">
-            {mobileOrder.map((node, idx) => (
-              <li key={node.id} className="relative">
+            {mobileOrder.map(({ node, tier }, idx) => (
+              <li
+                key={node.id}
+                className={`relative ${tierPadding[tier]}`}
+              >
                 <span
                   className="absolute -left-4 top-6 h-px w-3 bg-walnut/30"
                   aria-hidden

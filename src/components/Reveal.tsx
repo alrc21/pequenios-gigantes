@@ -1,7 +1,7 @@
 "use client";
 
-import * as motion from "motion/react-client";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { createElement, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -18,6 +18,16 @@ export function Reveal({
   className,
   as = "div",
 }: RevealProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return createElement(
+      as,
+      { className, style: { opacity: 1 } },
+      children,
+    );
+  }
+
   const Comp = motion[as] as typeof motion.div;
   return (
     <Comp
